@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vista del Reto</title>
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+	<form th:action="@{/}" th:object="${loginDto}" method="post">
+	
+		<label for="email">
+			Correo electrónico: 
+		</label>
+		<input type="email" id="email" th:field="*{email}" required="required">
+		
+		<br>
+		<br>
+		
+		<label for="password">
+			Contraseña: 
+		</label>
+		<input type="password" id="password" th:field="*{password}" required="required">
+		
+		<button type="submit">Iniciar Sesión</button>
+	
+	</form>
+	
+	<p th:if="${error != null}" th:text="${error}"> </p>
+
+   	<header>
+        <h1 type="hidden">Currículum Vitae</h1>
+        <p th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
+        <p th:if="${mensajeError}" th:text="${mensajeError}"></p>
+    </header>
+
+</body>
+</html>	

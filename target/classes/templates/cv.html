@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de CV</title>
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+	<h1>Curriculum Vitae</h1>
+	
+	<form id="form-cv" th:action="@{/cv/{idUsuario}(idUsuario=${usuario.id})}" th:object="${cvDTO}" method="post">
+		
+		<input type="hidden" th:field="*{id}">
+
+		<!-- ================= EXPERIENCIAS ================= -->
+		<section>
+			<h2>Experiencias:</h2>
+			
+			<div id="lista-experiencias" data-lista="experiencias">
+				<div class="item-bloque" th:each="exp, stat : *{experiencias}">
+					<label th:for="'experiencias-' + ${stat.index} + '-fechaComienzo'">Fecha de comienzo: </label>
+					<input type="date"
+						   th:id="'experiencias-' + ${stat.index} + '-fechaComienzo'"
+						   th:field="*{experiencias[__${stat.index}__].fechaComienzo}">
+					<br>
+					
+					<label th:for="'experiencias-' + ${stat.index} + '-fechaFinalizacion'">Fecha de finalización: </label>
+					<input type="date"
+						   th:id="'experiencias-' + ${stat.index} + '-fechaFinalizacion'"
+						   th:field="*{experiencias[__${stat.index}__].fechaFinalizacion}">
+					<br><br>
+					
+					<label th:for="'experiencias-' + ${stat.index} + '-nombreEmpresa'">Empresa: </label>
+					<input type="text"
+						   th:id="'experiencias-' + ${stat.index} + '-nombreEmpresa'"
+						   th:field="*{experiencias[__${stat.index}__].nombreEmpresa}">
+					<br>
+											
+					<label th:for="'experiencias-' + ${stat.index} + '-puesto'">Puesto: </label>
+					<input type="text"
+						   th:id="'experiencias-' + ${stat.index} + '-puesto'"
+						   th:field="*{experiencias[__${stat.index}__].puesto}">
+					<br>
+											
+					<label th:for="'experiencias-' + ${stat.index} + '-descripcion'">Descripción: </label>
+					<textarea rows="5" cols="40"
+							  placeholder="Introduce una descripción breve..."
+							  th:id="'experiencias-' + ${stat.index} + '-descripcion'"
+							  th:field="*{experiencias[__${stat.index}__].descripcion}"></textarea>
+					<br>
+					
+					<button type="button" class="btn-eliminar">Eliminar experiencia</button>
+					<hr>
+				</div>
+			</div>
+			
+			<button type="button" class="btn-agregar" data-target="experiencias">+ Añadir experiencia</button>
+		</section>
+		
+		<!-- ================= FORMACIONES ================= -->
+		<section>
+			<h2>Formaciones:</h2>
+			
+			<div id="lista-formaciones" data-lista="formaciones">
+				<div class="item-bloque" th:each="formacion, stat : *{formaciones}">
+					<label th:for="'formaciones-' + ${stat.index} + '-fechaCert'">Fecha de Certificación: </label>
+					<input type="date"
+						   th:id="'formaciones-' + ${stat.index} + '-fechaCert'"
+						   th:field="*{formaciones[__${stat.index}__].fechaCert}">
+					<br><br>
+					
+					<label th:for="'formaciones-' + ${stat.index} + '-nombreTitulacion'">Titulación: </label>
+					<input type="text"
+						   th:id="'formaciones-' + ${stat.index} + '-nombreTitulacion'"
+						   th:field="*{formaciones[__${stat.index}__].nombreTitulacion}">
+					<br>
+					
+					<label th:for="'formaciones-' + ${stat.index} + '-descripcion'">Descripción: </label>
+					<textarea rows="5" cols="40"
+							  placeholder="Introduce una descripción breve..."
+							  th:id="'formaciones-' + ${stat.index} + '-descripcion'"
+							  th:field="*{formaciones[__${stat.index}__].descripcion}"></textarea>
+					<br>
+					
+					<button type="button" class="btn-eliminar">Eliminar formación</button>
+					<hr>
+				</div>
+			</div>
+			
+			<button type="button" class="btn-agregar" data-target="formaciones">+ Añadir formación</button>
+		</section>
+		
+		<!-- ================= APTITUDES ================= -->
+		<section>
+			<h2>Aptitudes:</h2>
+			
+			<div id="lista-aptitudes" data-lista="aptitudes">
+				<div class="item-bloque" th:each="apt, stat : *{aptitudes}">
+					<label th:for="'aptitudes-' + ${stat.index} + '-nombre'">Nombre: </label>
+					<input type="text"
+						   th:id="'aptitudes-' + ${stat.index} + '-nombre'"
+						   th:field="*{aptitudes[__${stat.index}__].nombre}">
+					<br>
+					
+					<label th:for="'aptitudes-' + ${stat.index} + '-descripcion'">Descripción: </label>
+					<textarea rows="5" cols="40"
+							  placeholder="Introduce una descripción breve..."
+							  th:id="'aptitudes-' + ${stat.index} + '-descripcion'"
+							  th:field="*{aptitudes[__${stat.index}__].descripcion}"></textarea>
+					<br>
+					
+					<button type="button" class="btn-eliminar">Eliminar aptitud</button>
+					<hr>
+				</div>
+			</div>
+			
+			<button type="button" class="btn-agregar" data-target="aptitudes">+ Añadir aptitud</button>
+		</section>
+
+		<br>
+		<button type="submit">Guardar CV</button>
+	</form>
+
+	<!-- ================= PLANTILLAS PARA JS ================= -->
+	<template id="tpl-experiencias">
+		<div class="item-bloque">
+			<label for="experiencias-__INDEX__-fechaComienzo">Fecha de comienzo: </label>
+			<input type="date" id="experiencias-__INDEX__-fechaComienzo" name="experiencias[__INDEX__].fechaComienzo">
+			<br>
+			
+			<label for="experiencias-__INDEX__-fechaFinalizacion">Fecha de finalización: </label>
+			<input type="date" id="experiencias-__INDEX__-fechaFinalizacion" name="experiencias[__INDEX__].fechaFinalizacion">
+			<br><br>
+			
+			<label for="experiencias-__INDEX__-nombreEmpresa">Empresa: </label>
+			<input type="text" id="experiencias-__INDEX__-nombreEmpresa" name="experiencias[__INDEX__].nombreEmpresa">
+			<br>
+									
+			<label for="experiencias-__INDEX__-puesto">Puesto: </label>
+			<input type="text" id="experiencias-__INDEX__-puesto" name="experiencias[__INDEX__].puesto">
+			<br>
+									
+			<label for="experiencias-__INDEX__-descripcion">Descripción: </label>
+			<textarea rows="5" cols="40"
+					  placeholder="Introduce una descripción breve..."
+					  id="experiencias-__INDEX__-descripcion"
+					  name="experiencias[__INDEX__].descripcion"></textarea>
+			<br>
+			
+			<button type="button" class="btn-eliminar">Eliminar experiencia</button>
+			<hr>
+		</div>
+	</template>
+
+	<template id="tpl-formaciones">
+		<div class="item-bloque">
+			<label for="formaciones-__INDEX__-fechaCert">Fecha de Certificación: </label>
+			<input type="date" id="formaciones-__INDEX__-fechaCert" name="formaciones[__INDEX__].fechaCert">
+			<br><br>
+			
+			<label for="formaciones-__INDEX__-nombreTitulacion">Titulación: </label>
+			<input type="text" id="formaciones-__INDEX__-nombreTitulacion" name="formaciones[__INDEX__].nombreTitulacion">
+			<br>
+			
+			<label for="formaciones-__INDEX__-descripcion">Descripción: </label>
+			<textarea rows="5" cols="40"
+					  placeholder="Introduce una descripción breve..."
+					  id="formaciones-__INDEX__-descripcion"
+					  name="formaciones[__INDEX__].descripcion"></textarea>
+			<br>
+			
+			<button type="button" class="btn-eliminar">Eliminar formación</button>
+			<hr>
+		</div>
+	</template>
+
+	<template id="tpl-aptitudes">
+		<div class="item-bloque">
+			<label for="aptitudes-__INDEX__-nombre">Nombre: </label>
+			<input type="text" id="aptitudes-__INDEX__-nombre" name="aptitudes[__INDEX__].nombre">
+			<br>
+			
+			<label for="aptitudes-__INDEX__-descripcion">Descripción: </label>
+			<textarea rows="5" cols="40"
+					  placeholder="Introduce una descripción breve..."
+					  id="aptitudes-__INDEX__-descripcion"
+					  name="aptitudes[__INDEX__].descripcion"></textarea>
+			<br>
+			
+			<button type="button" class="btn-eliminar">Eliminar aptitud</button>
+			<hr>
+		</div>
+	</template>
+	
+	<script th:src="@{/script.js}"></script>
+</body>
